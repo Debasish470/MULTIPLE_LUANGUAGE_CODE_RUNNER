@@ -1,0 +1,14 @@
+FROM node:20
+WORKDIR /app
+RUN npm install -g ts-node typescript
+# Run main.ts
+CMD ts-node main.ts
+
+
+
+
+
+
+# FROM node:20
+# WORKDIR /app
+# RUN npm install -g ts-node typescript

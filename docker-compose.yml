@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  java-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.java
+    volumes:
+      - ./sandbox:/app
+    networks:
+      - code-network
+
+  python-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    volumes:
+      - ./sandbox:/app
+    networks:
+      - code-network
+
+  javascript-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.javascript
+    volumes:
+      - ./sandbox:/app
+    networks:
+      - code-network
+
+  typescript-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.typescript
+    volumes:
+      - ./sandbox:/app
+    networks:
+      - code-network
+
+networks:
+  code-network:
+    driver: bridge
